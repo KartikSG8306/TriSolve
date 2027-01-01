@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TriSolve — Triangle Calculator</title>
+    <meta name="description" content="Calculate all angles and sides of any triangle. Enter known values and instantly solve using Law of Sines and Cosines.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none">
+                            <defs>
+                                <linearGradient id="triGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6C63FF"/>
+                                    <stop offset="100%" style="stop-color:#FF6584"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="20,4 36,34 4,34" stroke="url(#triGrad)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+                            <circle cx="20" cy="4" r="2.5" fill="#6C63FF"/>
+                            <circle cx="36" cy="34" r="2.5" fill="#B06CFF"/>
+                            <circle cx="4" cy="34" r="2.5" fill="#FF6584"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>TriSolve</h1>
+                        <span class="logo-subtitle">Triangle Calculator</span>
+                    </div>
+                </div>
+                <button class="reset-btn" id="reset-btn" title="Reset all values">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Triangle Visualization -->
+        <section class="visualization-section" id="visualization-section">
+            <div class="canvas-wrapper">
+                <canvas id="triangle-canvas"></canvas>
+                <div class="canvas-placeholder" id="canvas-placeholder">
+                    <div class="placeholder-icon">
+                        <svg viewBox="0 0 60 60" fill="none">
+                            <polygon points="30,8 54,50 6,50" stroke="rgba(108,99,255,0.3)" stroke-width="2" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p>Enter at least 3 values to visualize</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section" id="input-section">
+            <div class="section-header">
+                <h2>Enter Known Values</h2>
+                <span class="info-badge" id="info-badge">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                    Min 3 values needed
+                </span>
+            </div>
+
+            <!-- Triangle Diagram Labels -->
+            <div class="input-grid">
+                <!-- Sides -->
+                <div class="input-group sides-group">
+                    <div class="group-label">
+                        <span class="group-icon sides-icon"></span>
+                        Sides
+                    </div>
+                    <div class="input-row">
+                        <div class="input-field" id="field-a">
+                            <label for="side-a">a</label>
+                            <input type="number" id="side-a" placeholder="—" min="0" step="any" inputmode="decimal">
+                            <span class="input-unit">units</span>
+                        </div>
+                        <div class="input-field" id="field-b">
+                            <label for="side-b">b</label>
+                            <input type="number" id="side-b" placeholder="—" min="0" step="any" inputmode="decimal">
+                            <span class="input-unit">units</span>
+                        </div>
+                        <div class="input-field" id="field-c">
+                            <label for="side-c">c</label>
+                            <input type="number" id="side-c" placeholder="—" min="0" step="any" inputmode="decimal">
+                            <span class="input-unit">units</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Angles -->
+                <div class="input-group angles-group">
+                    <div class="group-label">
+                        <span class="group-icon angles-icon"></span>
+                        Angles
+                    </div>
+                    <div class="input-row">
+                        <div class="input-field" id="field-A">
+                            <label for="angle-A">A</label>
+                            <input type="number" id="angle-A" placeholder="—" min="0" max="180" step="any" inputmode="decimal">
+                            <span class="input-unit">deg</span>
+                        </div>
+                        <div class="input-field" id="field-B">
+                            <label for="angle-B">B</label>
+                            <input type="number" id="angle-B" placeholder="—" min="0" max="180" step="any" inputmode="decimal">
+                            <span class="input-unit">deg</span>
+                        </div>
+                        <div class="input-field" id="field-C">
+                            <label for="angle-C">C</label>
+                            <input type="number" id="angle-C" placeholder="—" min="0" max="180" step="any" inputmode="decimal">
+                            <span class="input-unit">deg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note about angle-side correspondence -->
+            <div class="correspondence-note" id="correspondence-note">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                </svg>
+                <span>Side <strong>a</strong> is opposite to angle <strong>A</strong>, side <strong>b</strong> opposite to <strong>B</strong>, side <strong>c</strong> opposite to <strong>C</strong></span>
+            </div>
+
+            <!-- Solve Button -->
+            <button class="solve-btn" id="solve-btn">
+                <span class="solve-btn-text">Solve Triangle</span>
+                <span class="solve-btn-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </button>
+        </section>
+
+        <!-- Error Message -->
+        <div class="error-toast" id="error-toast">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+            </svg>
+            <span id="error-text">Error message</span>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results-section">
+            <div id="solution-picker" class="hidden">
+                <label for="solution-select">Two triangles are possible. View </label>
+                <select id="solution-select"></select>
+            </div>
+            <div class="section-header">
+                <h2>Solution</h2>
+                <div class="triangle-type-badge" id="triangle-type-badge">Scalene</div>
+            </div>
+
+            <div class="results-cards">
+                <!-- Sides Results -->
+                <div class="result-card" id="result-card-sides">
+                    <div class="result-card-header">
+                        <span class="result-card-icon sides-result-icon"></span>
+                        <h3>Sides</h3>
+                    </div>
+                    <div class="result-items">
+                        <div class="result-item" id="result-a">
+                            <span class="result-label">a</span>
+                            <span class="result-value" id="result-val-a">—</span>
+                        </div>
+                        <div class="result-item" id="result-b">
+                            <span class="result-label">b</span>
+                            <span class="result-value" id="result-val-b">—</span>
+                        </div>
+                        <div class="result-item" id="result-c">
+                            <span class="result-label">c</span>
+                            <span class="result-value" id="result-val-c">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Angles Results -->
+                <div class="result-card" id="result-card-angles">
+                    <div class="result-card-header">
+                        <span class="result-card-icon angles-result-icon"></span>
+                        <h3>Angles</h3>
+                    </div>
+                    <div class="result-items">
+                        <div class="result-item" id="result-A">
+                            <span class="result-label">A</span>
+                            <span class="result-value" id="result-val-A">—</span>
+                        </div>
+                        <div class="result-item" id="result-B">
+                            <span class="result-label">B</span>
+                            <span class="result-value" id="result-val-B">—</span>
+                        </div>
+                        <div class="result-item" id="result-C">
+                            <span class="result-label">C</span>
+                            <span class="result-value" id="result-val-C">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Properties -->
+            <div class="extra-properties" id="extra-properties">
+                <div class="result-card properties-card">
+                    <div class="result-card-header">
+                        <span class="result-card-icon props-icon"></span>
+                        <h3>Properties</h3>
+                    </div>
+                    <div class="properties-grid">
+                        <div class="property-item">
+                            <span class="property-label">Perimeter</span>
+                            <span class="property-value" id="prop-perimeter">—</span>
+                        </div>
+                        <div class="property-item">
+                            <span class="property-label">Area</span>
+                            <span class="property-value" id="prop-area">—</span>
+                        </div>
+                        <div class="property-item">
+                            <span class="property-label">Height (h_a)</span>
+                            <span class="property-value" id="prop-height">—</span>
+                        </div>
+                        <div class="property-item">
+                            <span class="property-label">Inradius</span>
+                            <span class="property-value" id="prop-inradius">—</span>
+                        </div>
+                        <div class="property-item">
+                            <span class="property-label">Circumradius</span>
+                            <span class="property-value" id="prop-circumradius">—</span>
+                        </div>
+                        <div class="property-item">
+                            <span class="property-label">Type</span>
+                            <span class="property-value" id="prop-type">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Method Used -->
+            <div class="method-badge" id="method-badge">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                    <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1z"/>
+                </svg>
+                <span id="method-text">Solved using Law of Cosines</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer" id="app-footer">
+            <p>Built with ❤️ using Law of Sines & Cosines</p>
+        </footer>
+    </div>
+
+    <script src="solver.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
